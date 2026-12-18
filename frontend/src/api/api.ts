@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://edgistify-assignment.vercel.app/api",
+  baseURL: "http://127.0.0.1:3001/api",
 });
 
 api.interceptors.request.use((config) => {

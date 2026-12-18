@@ -9,7 +9,7 @@ interface Product {
   title: string;
   price: number;
   images: string[];
-  sizes: string[];
+  size: string;
   brand: string;
   discount: string;
   rating: number;
@@ -18,6 +18,7 @@ interface Product {
 
 function Products() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [query, setQuery] = useState("");
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedSizes, setSelectedSizes] = useState<{ [key: string]: string }>({});
 
@@ -39,7 +40,7 @@ function Products() {
   const handleAddToCart = async (product: Product) => {
     const userId = localStorage.getItem("userId"); // Get userId from localStorage
     const quantity = 1; // Default quantity
-    const selectedSize = selectedSizes[product._id] || product.sizes[0]; // Get selected size or default
+    const selectedSize = selectedSizes[product._id] || product.size.split(",")[0].trim(); // Get selected size or default
 
     if (!userId) {
       toast.error("Please log in to add items to cart.");
@@ -54,7 +55,7 @@ function Products() {
     const payload = {
       userId,
       productId: product._id,
-      img1: product.images[0], // Fix incorrect image property
+      images: product.images, // Fix incorrect image property
       title: product.title,
       price: product.price,
       quantity,
@@ -84,13 +85,16 @@ function Products() {
     );
   }
 
+  const visibleProducts = products.filter(product => product.title.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-3xl font-semibold text-teal-600 mb-8">Products</h1>
+      <input aria-label="Search products" value={query} onChange={event => setQuery(event.target.value)} className="border rounded p-2 mb-4 w-full" />
+      {visibleProducts.length === 0 && <p>No products found</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.map((product) => (
+        {visibleProducts.map((product) => (
           <div
-            key={product._id}
+            key={product._id} data-testid="product-card"
             className="group border border-neutral-300 rounded-lg bg-white hover:shadow-lg transition"
           >
             <div className="p-4">
@@ -124,10 +128,10 @@ function Products() {
                   <label className="text-sm font-semibold">Sizes:</label>
                   <select
                     className="ml-2 border px-2 py-1 rounded-md cursor-pointer"
-                    value={selectedSizes[product._id] || product.sizes[0]}
+                    value={selectedSizes[product._id] || product.size.split(",")[0].trim()}
                     onChange={(e) => handleSizeChange(product._id, e.target.value)}
                   >
-                    {product.sizes.map((size) => (
+                    {product.size.split(",").map(value => value.trim()).map((size) => (
                       <option key={size} value={size}>
                         {size}
                       </option>

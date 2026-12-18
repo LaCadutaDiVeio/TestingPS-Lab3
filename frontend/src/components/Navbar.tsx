@@ -9,6 +9,7 @@ const Navbar: React.FC = () => {
 
   const logout = (): void => {
     localStorage.removeItem("token");
+    localStorage.removeItem("userId");
     navigate("/login");
   };
 

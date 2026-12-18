@@ -1,0 +1,7 @@
+{
+  "all": true,
+  "include": ["backend/controller/**/*.js", "backend/middleware/**/*.js"],
+  "reporter": ["text", "html", "lcov"],
+  "check-coverage": true,
+  "lines": 80
+}

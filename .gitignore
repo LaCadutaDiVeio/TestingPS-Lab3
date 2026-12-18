@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+.venv/
+
+coverage/
+playwright-report/
+test-results/
+audit-reports/
+dist/
+
+*.xml
+*.tar.gz
+*.tsbuildinfo
+*.log
+
+screenshots/

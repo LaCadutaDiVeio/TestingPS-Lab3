@@ -1,31 +1,14 @@
-const express = require("express");
-const cors = require("cors");
-const { connection, PORT } = require("./config/db");
-const { userRouter } = require("./routes/UserRoutes");
-const { productRouter } = require("./routes/ProductRoutes");
-const { cartRouter } = require("./routes/CartRoutes");
-const { orderRouter } = require("./routes/OrderRoutes")
+require('dotenv').config();
+const mongoose = require('mongoose');
+const app = require('./app');
 
-const app = express();
-app.use(express.json());
-app.use(cors());
+async function start() {
+    if (!process.env.MONGO_URI || !process.env.JWT_SECRET) throw new Error('Missing MONGO_URI or JWT_SECRET');
+    await mongoose.connect(process.env.MONGO_URI);
+    app.listen(Number(process.env.PORT || 3001), () => console.log('API ready'));
+}
 
-
-app.get("/", (req, res) => {
-    res.json({ message: "Server is running!"});
-});
-
-app.use("/api/users", userRouter);
-app.use("/api/products", productRouter);
-app.use('/api/cart', cartRouter); 
-app.use("/api/orders", orderRouter); 
-
-app.listen(PORT, async () => {
-  try {
-    await connection;
-    console.log("Connected to DataBase");
-  } catch (error) {
-    console.log(`${error} is giving while connecting`);
-  }
-  console.log(`Listening on PORT: ${PORT}`);
+start().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });

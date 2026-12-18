@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 
 interface Product {
   _id: string;
-  images:string
+  images: string[]
   title: string;
   img1:string;
   title2: string;
@@ -64,7 +64,7 @@ const ProductDetails: React.FC = () => {
     const payload = {
       userId,
       productId: product._id,
-      img1: product.img1,
+      images: product.images,
       title: product.title,
       price: product.price,
       quantity,

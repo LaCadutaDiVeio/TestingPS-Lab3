@@ -1,5 +1,5 @@
 const CartModel = require("../models/CartModel");
-const ProductModel = require("../models/ProductModel");
+
 
 // get a cart
 const getCart = async (req, res, next) => {
@@ -14,7 +14,8 @@ const getCart = async (req, res, next) => {
 // add a cart
 const addCart = async (req, res, next) => {
   try {
-    const { userId, images, title, price, quantity, size, productId } = req.body;
+    const { images, title, price, quantity, size, productId } = req.body;
+    const userId = req.userId;
     const cartItem = new CartModel({
       userId,
       images,

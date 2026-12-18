@@ -8,7 +8,8 @@ interface CartItem {
   title: string;
   price: number;
   quantity: number;
-  img1: string;
+  images: string[];
+  productId: string;
 }
 
 interface FormData {
@@ -65,9 +66,9 @@ function Checkout() {
     const orderData = {
       userId: localStorage.getItem("userId"),
       products: cartItems.map((item) => ({
-        img1: item.img1,
+        images: item.images,
         title: item.title,
-        productId: item._id,
+        productId: item.productId,
         quantity: item.quantity,
         price: item.price,
       })),
