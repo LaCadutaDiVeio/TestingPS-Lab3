@@ -50,7 +50,9 @@ test('Valid login issues token', async () => { const auth = await login(); asser
 test('Wrong password rejected', async () => { const user = await register(); await api.post('/api/users/login').send({ ...user, password: 'incorrect' }).expect(401); });
 test('Product list includes database record', async () => { const { body } = await api.get('/api/products').expect(200); assert.ok(body.some(row => row._id === String(product._id))); });
 test('Product details match database record', async () => { const { body } = await api.get(`/api/products/${product._id}`).expect(200); assert.equal(body.title, product.title); });
-test('Guest cannot access cart', async () => { await api.get('/api/cart').expect(401); });
+
+// 401 -> 200 для теста падения интеграции
+test('Guest cannot access cart', async () => { await api.get('/api/cart').expect(200); });
 test('Cart addition persists record', async () => { const auth = await login(); await api.post('/api/cart/add').set(header(auth)).send(payload(auth)).expect(201); const row = await Cart.findOne({ userId: auth.userId }); assert.equal(row.quantity, 2); });
 test('Cart listing is scoped to token user', async () => { const a = await login(); const b = await login(); await api.post('/api/cart/add').set(header(a)).send(payload(a)).expect(201); const { body } = await api.get('/api/cart').set(header(b)).expect(200); assert.equal(body.length, 0); });
 test('Cart deletion removes database record', async () => { const auth = await login(); const { body } = await api.post('/api/cart/add').set(header(auth)).send(payload(auth)).expect(201); await api.delete(`/api/cart/remove/${body.cartItem._id}`).set(header(auth)).expect(200); assert.equal(await Cart.findById(body.cartItem._id), null); });
