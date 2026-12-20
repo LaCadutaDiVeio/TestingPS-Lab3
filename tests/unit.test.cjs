@@ -40,8 +40,9 @@ function cases(name, model, method, handler, rows) {
     }
 }
 
+// повреждён ради проверки падения на unit-тесте (код статуса 201 вместо 200)
 cases('Product list', Product, 'find', product.getProducts, [
-    ['returns products', [item], 200, {}, body => assert.deepEqual(body, [item])]
+    ['returns products', [item], 201, {}, body => assert.deepEqual(body, [item])]
 ]);
 test('Product list: forwards database error', async t => {
     t.mock.method(Product, 'find', reject);
