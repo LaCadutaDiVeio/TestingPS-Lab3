@@ -108,8 +108,9 @@ test('UI-05 checkout', async ({ page, request }, testInfo) => {
         page.getByText('Oxford Shirt', { exact: true })
     ).toBeVisible();
 
+    // 2 -> 999 
     await expect(
-        page.getByText('Quantity: 2')
+        page.getByText('Quantity: 999')
     ).toBeVisible();
 
     await expect(
